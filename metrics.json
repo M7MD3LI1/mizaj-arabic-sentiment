@@ -1,0 +1,213 @@
+{
+  "trained_at_utc": "2026-12-29T18:05:13+00:00",
+  "seed": 42,
+  "test_size": 0.2,
+  "split": {
+    "train_rows": 24160,
+    "validation_rows": 4264,
+    "test_rows": 7107,
+    "final_model_trained_on": 28424
+  },
+  "dataset": {
+    "source": "arbml/Arabic_Sentiment_Twitter_Corpus (Hugging Face Parquet)",
+    "urls": [
+      "https://huggingface.co/api/datasets/arbml/Arabic_Sentiment_Twitter_Corpus/parquet/default/train/0.parquet",
+      "https://huggingface.co/api/datasets/arbml/Arabic_Sentiment_Twitter_Corpus/parquet/default/test/0.parquet"
+    ],
+    "rows_per_file": [
+      47000,
+      11751
+    ],
+    "rows_raw": 58751,
+    "rows_empty_after_normalization": 37,
+    "texts_with_conflicting_labels": 255,
+    "rows_with_conflicting_labels": 2294,
+    "duplicate_rows_removed": 20889,
+    "rows_clean": 35531,
+    "label_counts": {
+      "negative": 18250,
+      "positive": 17281
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "accuracy": 0.6677,
+      "macro_f1": 0.667,
+      "weighted_f1": 0.6674,
+      "per_class": {
+        "negative": {
+          "precision": 0.6705,
+          "recall": 0.6941,
+          "f1": 0.6821,
+          "support": 2190
+        },
+        "positive": {
+          "precision": 0.6645,
+          "recall": 0.6398,
+          "f1": 0.6519,
+          "support": 2074
+        }
+      },
+      "confusion_matrix": [
+        [
+          1520,
+          670
+        ],
+        [
+          747,
+          1327
+        ]
+      ]
+    },
+    "linear_svc": {
+      "accuracy": 0.6731,
+      "macro_f1": 0.6723,
+      "weighted_f1": 0.6727,
+      "per_class": {
+        "negative": {
+          "precision": 0.674,
+          "recall": 0.7041,
+          "f1": 0.6887,
+          "support": 2190
+        },
+        "positive": {
+          "precision": 0.6721,
+          "recall": 0.6403,
+          "f1": 0.6558,
+          "support": 2074
+        }
+      },
+      "confusion_matrix": [
+        [
+          1542,
+          648
+        ],
+        [
+          746,
+          1328
+        ]
+      ]
+    },
+    "complement_nb": {
+      "accuracy": 0.6775,
+      "macro_f1": 0.6758,
+      "weighted_f1": 0.6764,
+      "per_class": {
+        "negative": {
+          "precision": 0.6707,
+          "recall": 0.7311,
+          "f1": 0.6996,
+          "support": 2190
+        },
+        "positive": {
+          "precision": 0.6862,
+          "recall": 0.621,
+          "f1": 0.652,
+          "support": 2074
+        }
+      },
+      "confusion_matrix": [
+        [
+          1601,
+          589
+        ],
+        [
+          786,
+          1288
+        ]
+      ]
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.6675,
+      "macro_f1": 0.6663,
+      "weighted_f1": 0.6668,
+      "per_class": {
+        "negative": {
+          "precision": 0.6653,
+          "recall": 0.7096,
+          "f1": 0.6867,
+          "support": 3650
+        },
+        "positive": {
+          "precision": 0.6702,
+          "recall": 0.6231,
+          "f1": 0.6458,
+          "support": 3457
+        }
+      },
+      "confusion_matrix": [
+        [
+          2590,
+          1060
+        ],
+        [
+          1303,
+          2154
+        ]
+      ]
+    },
+    "linear_svc": {
+      "accuracy": 0.6695,
+      "macro_f1": 0.6681,
+      "weighted_f1": 0.6687,
+      "per_class": {
+        "negative": {
+          "precision": 0.6661,
+          "recall": 0.7148,
+          "f1": 0.6896,
+          "support": 3650
+        },
+        "positive": {
+          "precision": 0.6737,
+          "recall": 0.6216,
+          "f1": 0.6466,
+          "support": 3457
+        }
+      },
+      "confusion_matrix": [
+        [
+          2609,
+          1041
+        ],
+        [
+          1308,
+          2149
+        ]
+      ]
+    },
+    "complement_nb": {
+      "accuracy": 0.6798,
+      "macro_f1": 0.6771,
+      "weighted_f1": 0.6779,
+      "per_class": {
+        "negative": {
+          "precision": 0.6676,
+          "recall": 0.7499,
+          "f1": 0.7063,
+          "support": 3650
+        },
+        "positive": {
+          "precision": 0.6964,
+          "recall": 0.6057,
+          "f1": 0.6479,
+          "support": 3457
+        }
+      },
+      "confusion_matrix": [
+        [
+          2737,
+          913
+        ],
+        [
+          1363,
+          2094
+        ]
+      ]
+    }
+  },
+  "selected_model": "complement_nb",
+  "selection": "highest validation macro F1; reported test metrics are for models trained on the train split only, while the saved model is refit on train+validation",
+  "features": "TF-IDF word 1-2 grams (max 60000) + char_wb 3-5 grams (max 60000), sublinear_tf, Arabic normalization preprocessor"
+}
